@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-label="Pipeline: GWAS risk genes and Allen Human Brain Atlas expression are combined into a regional enrichment score">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Animated DNA double helix above the pipeline: GWAS risk genes and Allen Human Brain Atlas expression combine into regional enrichment z-scores">
   <style>
     .card { fill: #0f172a; stroke: #334155; stroke-width: 1.5; }
-    .accent { fill: none; stroke: #38bdf8; stroke-width: 2; }
     .title { fill: #f8fafc; font: 600 17px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
     .sub { fill: #94a3b8; font: 13px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
     .step { fill: #38bdf8; font: 600 12px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
@@ -9,32 +8,92 @@
     .head { fill: #38bdf8; }
     .glow { animation: glow 3.2s ease-in-out infinite; }
     .dot { fill: #38bdf8; animation: blink 3.2s ease-in-out infinite; }
+    .strand { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .sa { stroke: #38bdf8; }
+    .sb { stroke: #a78bfa; }
+    .rung { stroke: #64748b; stroke-width: 2; animation: pulse 3.2s ease-in-out infinite; }
+    .helix { animation: drift 6s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -28; } }
     @keyframes glow { 0%, 100% { stroke: #334155; } 50% { stroke: #38bdf8; } }
     @keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes pulse { 0%, 100% { stroke: #475569; } 50% { stroke: #e2e8f0; } }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-420px); } }
   </style>
-  <rect width="960" height="220" rx="16" fill="#020617"/>
-
+  <rect width="960" height="300" rx="16" fill="#020617"/>
+  <clipPath id="clip"><rect x="30" y="10" width="900" height="120"/></clipPath>
+  <g clip-path="url(#clip)"><g class="helix">
+    <path class="strand sa" d="M60.0 70.0 L77.5 79.8 L95.0 89.0 L112.5 96.9 L130.0 102.9 L147.5 106.7 L165.0 108.0 L182.5 106.7 L200.0 102.9 L217.5 96.9 L235.0 89.0 L252.5 79.8 L270.0 70.0 L287.5 60.2 L305.0 51.0 L322.5 43.1 L340.0 37.1 L357.5 33.3 L375.0 32.0 L392.5 33.3 L410.0 37.1 L427.5 43.1 L445.0 51.0 L462.5 60.2 L480.0 70.0 L497.5 79.8 L515.0 89.0 L532.5 96.9 L550.0 102.9 L567.5 106.7 L585.0 108.0 L602.5 106.7 L620.0 102.9 L637.5 96.9 L655.0 89.0 L672.5 79.8 L690.0 70.0 L707.5 60.2 L725.0 51.0 L742.5 43.1 L760.0 37.1 L777.5 33.3 L795.0 32.0 L812.5 33.3 L830.0 37.1 L847.5 43.1 L865.0 51.0 L882.5 60.2 L900.0 70.0"/>
+    <path class="strand sb" d="M60.0 70.0 L77.5 60.2 L95.0 51.0 L112.5 43.1 L130.0 37.1 L147.5 33.3 L165.0 32.0 L182.5 33.3 L200.0 37.1 L217.5 43.1 L235.0 51.0 L252.5 60.2 L270.0 70.0 L287.5 79.8 L305.0 89.0 L322.5 96.9 L340.0 102.9 L357.5 106.7 L375.0 108.0 L392.5 106.7 L410.0 102.9 L427.5 96.9 L445.0 89.0 L462.5 79.8 L480.0 70.0 L497.5 60.2 L515.0 51.0 L532.5 43.1 L550.0 37.1 L567.5 33.3 L585.0 32.0 L602.5 33.3 L620.0 37.1 L637.5 43.1 L655.0 51.0 L672.5 60.2 L690.0 70.0 L707.5 79.8 L725.0 89.0 L742.5 96.9 L760.0 102.9 L777.5 106.7 L795.0 108.0 L812.5 106.7 L830.0 102.9 L847.5 96.9 L865.0 89.0 L882.5 79.8 L900.0 70.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="60.0" y1="70.0" x2="60.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="95.0" y1="89.0" x2="95.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="130.0" y1="102.9" x2="130.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="165.0" y1="108.0" x2="165.0" y2="32.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="200.0" y1="102.9" x2="200.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="235.0" y1="89.0" x2="235.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="270.0" y1="70.0" x2="270.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="305.0" y1="51.0" x2="305.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="340.0" y1="37.1" x2="340.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="375.0" y1="32.0" x2="375.0" y2="108.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="410.0" y1="37.1" x2="410.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="445.0" y1="51.0" x2="445.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="480.0" y1="70.0" x2="480.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="515.0" y1="89.0" x2="515.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="550.0" y1="102.9" x2="550.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="585.0" y1="108.0" x2="585.0" y2="32.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="620.0" y1="102.9" x2="620.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="655.0" y1="89.0" x2="655.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="690.0" y1="70.0" x2="690.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="725.0" y1="51.0" x2="725.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="760.0" y1="37.1" x2="760.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="795.0" y1="32.0" x2="795.0" y2="108.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="830.0" y1="37.1" x2="830.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="865.0" y1="51.0" x2="865.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="900.0" y1="70.0" x2="900.0" y2="70.0"/>
+    <path class="strand sa" d="M900.0 70.0 L917.5 79.8 L935.0 89.0 L952.5 96.9 L970.0 102.9 L987.5 106.7 L1005.0 108.0 L1022.5 106.7 L1040.0 102.9 L1057.5 96.9 L1075.0 89.0 L1092.5 79.8 L1110.0 70.0 L1127.5 60.2 L1145.0 51.0 L1162.5 43.1 L1180.0 37.1 L1197.5 33.3 L1215.0 32.0 L1232.5 33.3 L1250.0 37.1 L1267.5 43.1 L1285.0 51.0 L1302.5 60.2 L1320.0 70.0 L1337.5 79.8 L1355.0 89.0 L1372.5 96.9 L1390.0 102.9 L1407.5 106.7 L1425.0 108.0 L1442.5 106.7 L1460.0 102.9 L1477.5 96.9 L1495.0 89.0 L1512.5 79.8 L1530.0 70.0 L1547.5 60.2 L1565.0 51.0 L1582.5 43.1 L1600.0 37.1 L1617.5 33.3 L1635.0 32.0 L1652.5 33.3 L1670.0 37.1 L1687.5 43.1 L1705.0 51.0 L1722.5 60.2 L1740.0 70.0"/>
+    <path class="strand sb" d="M900.0 70.0 L917.5 60.2 L935.0 51.0 L952.5 43.1 L970.0 37.1 L987.5 33.3 L1005.0 32.0 L1022.5 33.3 L1040.0 37.1 L1057.5 43.1 L1075.0 51.0 L1092.5 60.2 L1110.0 70.0 L1127.5 79.8 L1145.0 89.0 L1162.5 96.9 L1180.0 102.9 L1197.5 106.7 L1215.0 108.0 L1232.5 106.7 L1250.0 102.9 L1267.5 96.9 L1285.0 89.0 L1302.5 79.8 L1320.0 70.0 L1337.5 60.2 L1355.0 51.0 L1372.5 43.1 L1390.0 37.1 L1407.5 33.3 L1425.0 32.0 L1442.5 33.3 L1460.0 37.1 L1477.5 43.1 L1495.0 51.0 L1512.5 60.2 L1530.0 70.0 L1547.5 79.8 L1565.0 89.0 L1582.5 96.9 L1600.0 102.9 L1617.5 106.7 L1635.0 108.0 L1652.5 106.7 L1670.0 102.9 L1687.5 96.9 L1705.0 89.0 L1722.5 79.8 L1740.0 70.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="900.0" y1="70.0" x2="900.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="935.0" y1="89.0" x2="935.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="970.0" y1="102.9" x2="970.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="1005.0" y1="108.0" x2="1005.0" y2="32.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="1040.0" y1="102.9" x2="1040.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="1075.0" y1="89.0" x2="1075.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="1110.0" y1="70.0" x2="1110.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="1145.0" y1="51.0" x2="1145.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="1180.0" y1="37.1" x2="1180.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="1215.0" y1="32.0" x2="1215.0" y2="108.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="1250.0" y1="37.1" x2="1250.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="1285.0" y1="51.0" x2="1285.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="1320.0" y1="70.0" x2="1320.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="1355.0" y1="89.0" x2="1355.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="1390.0" y1="102.9" x2="1390.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="1425.0" y1="108.0" x2="1425.0" y2="32.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="1460.0" y1="102.9" x2="1460.0" y2="37.1"/>
+    <line class="rung" style="animation-delay:-0.4s" x1="1495.0" y1="89.0" x2="1495.0" y2="51.0"/>
+    <line class="rung" style="animation-delay:-0.8s" x1="1530.0" y1="70.0" x2="1530.0" y2="70.0"/>
+    <line class="rung" style="animation-delay:-1.2s" x1="1565.0" y1="51.0" x2="1565.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:-1.6s" x1="1600.0" y1="37.1" x2="1600.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-2.0s" x1="1635.0" y1="32.0" x2="1635.0" y2="108.0"/>
+    <line class="rung" style="animation-delay:-2.4s" x1="1670.0" y1="37.1" x2="1670.0" y2="102.9"/>
+    <line class="rung" style="animation-delay:-2.8s" x1="1705.0" y1="51.0" x2="1705.0" y2="89.0"/>
+    <line class="rung" style="animation-delay:0.0s" x1="1740.0" y1="70.0" x2="1740.0" y2="70.0"/>
+  </g></g>
+  <g transform="translate(0,90)">
   <rect class="card" x="30" y="55" width="250" height="110" rx="12"/>
   <text class="step" x="50" y="82">01  RISK GENES</text>
   <text class="title" x="50" y="112">GWAS Catalog</text>
   <text class="sub" x="50" y="136">Genome-wide significant loci</text>
-
   <path class="flow" d="M280 110 H340"/>
   <path class="head" d="M340 104 L352 110 L340 116 Z"/>
-
   <rect class="card" x="355" y="55" width="250" height="110" rx="12"/>
   <text class="step" x="375" y="82">02  EXPRESSION</text>
   <text class="title" x="375" y="112">Allen Human Brain Atlas</text>
   <text class="sub" x="375" y="136">Regional gene expression</text>
-
   <path class="flow" d="M605 110 H665"/>
   <path class="head" d="M665 104 L677 110 L665 116 Z"/>
-
   <rect class="card glow" x="680" y="55" width="250" height="110" rx="12"/>
   <text class="step" x="700" y="82">03  ENRICHMENT</text>
   <text class="title" x="700" y="112">Regional z-scores</text>
   <text class="sub" x="700" y="136">Permutation-tested ranking</text>
-
   <circle class="dot" cx="905" cy="75" r="4"/>
+  </g>
 </svg>
