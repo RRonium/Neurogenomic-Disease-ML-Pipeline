@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-label="Pipeline: GWAS risk genes and Allen Human Brain Atlas expression are combined into a regional enrichment score">
+  <style>
+    .card { fill: #0f172a; stroke: #334155; stroke-width: 1.5; }
+    .accent { fill: none; stroke: #38bdf8; stroke-width: 2; }
+    .title { fill: #f8fafc; font: 600 17px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+    .sub { fill: #94a3b8; font: 13px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+    .step { fill: #38bdf8; font: 600 12px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
+    .flow { fill: none; stroke: #38bdf8; stroke-width: 2.5; stroke-dasharray: 6 8; animation: flow 1.1s linear infinite; }
+    .head { fill: #38bdf8; }
+    .glow { animation: glow 3.2s ease-in-out infinite; }
+    .dot { fill: #38bdf8; animation: blink 3.2s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    @keyframes glow { 0%, 100% { stroke: #334155; } 50% { stroke: #38bdf8; } }
+    @keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  </style>
+  <rect width="960" height="220" rx="16" fill="#020617"/>
+
+  <rect class="card" x="30" y="55" width="250" height="110" rx="12"/>
+  <text class="step" x="50" y="82">01  RISK GENES</text>
+  <text class="title" x="50" y="112">GWAS Catalog</text>
+  <text class="sub" x="50" y="136">Genome-wide significant loci</text>
+
+  <path class="flow" d="M280 110 H340"/>
+  <path class="head" d="M340 104 L352 110 L340 116 Z"/>
+
+  <rect class="card" x="355" y="55" width="250" height="110" rx="12"/>
+  <text class="step" x="375" y="82">02  EXPRESSION</text>
+  <text class="title" x="375" y="112">Allen Human Brain Atlas</text>
+  <text class="sub" x="375" y="136">Regional gene expression</text>
+
+  <path class="flow" d="M605 110 H665"/>
+  <path class="head" d="M665 104 L677 110 L665 116 Z"/>
+
+  <rect class="card glow" x="680" y="55" width="250" height="110" rx="12"/>
+  <text class="step" x="700" y="82">03  ENRICHMENT</text>
+  <text class="title" x="700" y="112">Regional z-scores</text>
+  <text class="sub" x="700" y="136">Permutation-tested ranking</text>
+
+  <circle class="dot" cx="905" cy="75" r="4"/>
+</svg>
