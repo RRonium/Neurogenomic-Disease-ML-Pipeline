@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search a gene to see how closely it resembles known Parkinson's risk genes.">
+  <title>Parkinson's Gene Catalog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="page header-content">
+      <a class="site-title" href="#">Parkinson's Gene Catalog</a>
+      <a href="https://github.com/RRonium/Neurogenomic-Disease-ML-Pipeline">GitHub</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <form id="search">
+      <label for="gene-input">Search a gene to see how closely it resembles known Parkinson's risk genes</label>
+      <div class="search-row">
+        <input id="gene-input" list="suggestions" placeholder="Search by gene symbol" autocomplete="off" spellcheck="false" required>
+        <button>Search</button>
+      </div>
+      <datalist id="suggestions"></datalist>
+    </form>
+    <p>
+      Examples:
+      <a href="#LRRK2">LRRK2</a>
+      <a href="#SNCA">SNCA</a>
+      <a href="#GBA1">GBA1</a>
+      <a href="#MAPT">MAPT</a>
+    </p>
+
+    <p id="message" role="status"></p>
+
+    <section id="home" hidden>
+      <h1>Highest-ranked genes</h1>
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Gene</th><th>Known risk gene</th></tr>
+        </thead>
+        <tbody id="top-genes"></tbody>
+      </table>
+    </section>
+
+    <section id="gene" hidden>
+      <h1 id="gene-name"></h1>
+      <dl>
+        <div><dt>Model rank</dt><dd id="gene-rank"></dd></div>
+        <div><dt>Top</dt><dd id="gene-percentile"></dd></div>
+        <div><dt>Known risk gene</dt><dd id="gene-known"></dd></div>
+        <div><dt>Best GWAS p-value</dt><dd id="gene-p-value"></dd></div>
+      </dl>
+      <p><a id="gwas-link">View in the GWAS Catalog</a></p>
+
+      <h2>Expression across brain regions</h2>
+      <p class="note">Scaled from 0 to 1 within each gene, so compare regions, not genes. The model rank doesn't use these values.</p>
+      <table>
+        <thead>
+          <tr><th>Region</th><th>Hemisphere</th><th>Structure</th><th>Relative expression</th></tr>
+        </thead>
+        <tbody id="regions"></tbody>
+      </table>
+      <button id="show-all" type="button">Show all regions</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">
+      <p>This is a research demo about genes, not people. It can't tell you whether someone has or will get Parkinson's. The model is weak: its ROC-AUC is 0.58 among genes of similar length, where 0.50 is guessing.</p>
+      <p>Data: GWAS Catalog, Allen Human Brain Atlas, Human Protein Atlas and gnomAD.</p>
+    </div>
+  </footer>
+</body>
+</html>
