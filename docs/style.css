@@ -32,6 +32,10 @@ main {
   padding: 0 1.5rem;
 }
 
+.wide {
+  max-width: none;
+}
+
 header {
   background: var(--navy);
   border-bottom: 4px solid var(--gold);
@@ -167,13 +171,8 @@ table {
 th,
 td {
   padding: 0.625rem 0.75rem;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid #a2a9b1;
   text-align: left;
-}
-
-th {
-  background: var(--shade);
-  border-bottom: 2px solid var(--navy);
 }
 
 .bar {

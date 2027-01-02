@@ -33,73 +33,75 @@
     </div>
   </header>
 
-  <main class="page">
-    <form id="search">
-      <label for="gene-input">Search a gene to see how closely it resembles known Parkinson's risk genes</label>
-      <div class="search-row">
-        <input id="gene-input" list="suggestions" placeholder="Search by gene symbol" autocomplete="off" spellcheck="false" required>
-        <button>Search</button>
-      </div>
-      <datalist id="suggestions"></datalist>
-    </form>
-    <p>
-      Examples:
-      <a href="#LRRK2">LRRK2</a>
-      <a href="#SNCA">SNCA</a>
-      <a href="#GBA1">GBA1</a>
-      <a href="#MAPT">MAPT</a>
-    </p>
-
-    <p id="message" role="status"></p>
-
-    <section id="gene" hidden>
-      <h1 id="gene-name"></h1>
-      <dl>
-        <div><dt>Model rank</dt><dd id="gene-rank"></dd></div>
-        <div><dt>Top</dt><dd id="gene-percentile"></dd></div>
-        <div><dt>Known risk gene</dt><dd id="gene-known"></dd></div>
-        <div><dt>Best GWAS p-value</dt><dd id="gene-p-value"></dd></div>
-      </dl>
-      <p><a id="gwas-link">View in the GWAS Catalog</a></p>
-    </section>
-
-    <section id="explore-brain">
-      <h2 id="brain-title">Explore the brain</h2>
-      <p class="note">Drag to rotate. Click a region to highlight it, then scroll or pinch to zoom.</p>
-      <div class="brain-controls">
-        <label>
-          Find a region
-          <select id="region-select">
-            <option value="">All regions</option>
-            <option id="highest-option" value="highest" hidden>Where this gene is most active</option>
-          </select>
-        </label>
-        <div class="view-buttons" role="group" aria-label="View from">
-          <button type="button" data-view="left">Left</button>
-          <button type="button" data-view="right">Right</button>
-          <button type="button" data-view="front">Front</button>
-          <button type="button" data-view="top">Top</button>
+  <main>
+    <div class="page">
+      <form id="search">
+        <label for="gene-input">Search a gene to see how closely it resembles known Parkinson's risk genes</label>
+        <div class="search-row">
+          <input id="gene-input" list="suggestions" placeholder="Search by gene symbol" autocomplete="off" spellcheck="false" required>
+          <button>Search</button>
         </div>
-        <label class="checkbox"><input id="deep-only" type="checkbox"> Show deep regions only</label>
-      </div>
-      <div id="brain">
-        <p id="brain-message">Loading the 3D brain…</p>
-        <span id="brain-tooltip" hidden></span>
-      </div>
-      <p id="region-info" role="status"></p>
-      <ul id="structure-legend" class="legend">
-        <li><span class="swatch cortex"></span>Cortex</li>
-        <li><span class="swatch subcortex"></span>Deep regions (subcortex and brainstem)</li>
-        <li><span class="swatch cerebellum"></span>Cerebellum</li>
-      </ul>
-      <div id="expression-legend" class="legend" hidden>
-        Lowest <span id="legend-low"></span>
-        <span class="gradient"></span>
-        <span id="legend-high"></span> Highest
-      </div>
-    </section>
+        <datalist id="suggestions"></datalist>
+      </form>
+      <p>
+        Examples:
+        <a href="#LRRK2">LRRK2</a>
+        <a href="#SNCA">SNCA</a>
+        <a href="#GBA1">GBA1</a>
+        <a href="#MAPT">MAPT</a>
+      </p>
 
-    <section id="gene-regions" hidden>
+      <p id="message" role="status"></p>
+
+      <section id="gene" hidden>
+        <h1 id="gene-name"></h1>
+        <dl>
+          <div><dt>Model rank</dt><dd id="gene-rank"></dd></div>
+          <div><dt>Top</dt><dd id="gene-percentile"></dd></div>
+          <div><dt>Known risk gene</dt><dd id="gene-known"></dd></div>
+          <div><dt>Best GWAS p-value</dt><dd id="gene-p-value"></dd></div>
+        </dl>
+        <p><a id="gwas-link">View in the GWAS Catalog</a></p>
+      </section>
+
+      <section id="explore-brain">
+        <h2 id="brain-title">Explore the brain</h2>
+        <p class="note">Drag to rotate. Click a region to highlight it, then scroll or pinch to zoom.</p>
+        <div class="brain-controls">
+          <label>
+            Find a region
+            <select id="region-select">
+              <option value="">All regions</option>
+              <option id="highest-option" value="highest" hidden>Where this gene is most active</option>
+            </select>
+          </label>
+          <div class="view-buttons" role="group" aria-label="View from">
+            <button type="button" data-view="left">Left</button>
+            <button type="button" data-view="right">Right</button>
+            <button type="button" data-view="front">Front</button>
+            <button type="button" data-view="top">Top</button>
+          </div>
+          <label class="checkbox"><input id="deep-only" type="checkbox"> Show deep regions only</label>
+        </div>
+        <div id="brain">
+          <p id="brain-message">Loading the 3D brain…</p>
+          <span id="brain-tooltip" hidden></span>
+        </div>
+        <p id="region-info" role="status"></p>
+        <ul id="structure-legend" class="legend">
+          <li><span class="swatch cortex"></span>Cortex</li>
+          <li><span class="swatch subcortex"></span>Deep regions (subcortex and brainstem)</li>
+          <li><span class="swatch cerebellum"></span>Cerebellum</li>
+        </ul>
+        <div id="expression-legend" class="legend" hidden>
+          Lowest <span id="legend-low"></span>
+          <span class="gradient"></span>
+          <span id="legend-high"></span> Highest
+        </div>
+      </section>
+    </div>
+
+    <section id="gene-regions" class="page wide" hidden>
       <h2>Expression across brain regions</h2>
       <p class="note">Scaled from 0 to 1 within each gene, so compare regions, not genes. The model rank doesn't use these values. Click a region to find it on the brain.</p>
       <table>
@@ -111,7 +113,7 @@
       <button id="show-all" type="button">Show all regions</button>
     </section>
 
-    <section id="home" hidden>
+    <section id="home" class="page wide" hidden>
       <h2>Highest-ranked genes</h2>
       <table>
         <thead>
