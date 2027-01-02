@@ -1,23 +1,14 @@
-<div align="center">
-
-<img src="assets/pipeline.svg" alt="Pipeline overview: GWAS risk genes and Allen Human Brain Atlas expression are combined into regional enrichment z-scores" width="100%">
-
 # Neurogenomic Disease ML Pipeline
 
 **Does regional gene expression explain why neurodegenerative diseases attack specific brain regions?**
 
 A computational test of the selective vulnerability hypothesis using public GWAS and brain expression data.
 
-![Status](https://img.shields.io/badge/status-in%20development-f59e0b?style=for-the-badge&labelColor=0f172a)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.13-38bdf8?style=for-the-badge&labelColor=0f172a&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/notebooks-jupyter-a78bfa?style=for-the-badge&labelColor=0f172a&logo=jupyter&logoColor=white)
-<br>
-![GWAS Catalog](https://img.shields.io/badge/data-GWAS%20Catalog-34d399?style=for-the-badge&labelColor=0f172a)
-![Allen Human Brain Atlas](https://img.shields.io/badge/data-Allen%20Human%20Brain%20Atlas-f472b6?style=for-the-badge&labelColor=0f172a)
-
-</div>
-
----
+![Status](https://img.shields.io/badge/status-in%20development-0b2a5b)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.13-0b2a5b)
+![Jupyter](https://img.shields.io/badge/notebooks-jupyter-0b2a5b)
+![GWAS Catalog](https://img.shields.io/badge/data-GWAS%20Catalog-0b2a5b)
+![Allen Human Brain Atlas](https://img.shields.io/badge/data-Allen%20Human%20Brain%20Atlas-0b2a5b)
 
 ## Background
 
@@ -100,7 +91,6 @@ The study-level metric is the hit-rate: the fraction of diseases whose known vul
 
 ```text
 neuro-disease-ml-pipeline
-├── assets/                    README graphics
 ├── datasets/
 │   ├── raw/                   Allen donor data and atlas files (not tracked)
 │   └── processed/             expression matrices, atlas information, gene lists
