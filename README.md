@@ -1,6 +1,6 @@
 # Neurogenomic Disease ML Pipeline
 
-**Does regional gene expression explain why neurodegenerative diseases attack specific brain regions?**
+Does regional gene expression explain why neurodegenerative diseases attack specific brain regions?
 
 A computational test of the selective vulnerability hypothesis using public GWAS and brain expression data.
 
