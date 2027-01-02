@@ -1,4 +1,7 @@
+import { colorByGene, selectRegion, startBrainPanel } from "./brain-panel.js";
+
 const GWAS_CATALOG_URL = "https://www.ebi.ac.uk/gwas/genes/";
+const BRAIN_HASH = "#explore-brain";
 const TOP_GENES = 10;
 const TOP_REGIONS = 10;
 const MAX_SUGGESTIONS = 8;
@@ -6,6 +9,7 @@ const MAX_SUGGESTIONS = 8;
 const byId = (id) => document.getElementById(id);
 
 let genes = [];
+let regions = [];
 let expressionData;
 
 async function loadJson(name) {
@@ -15,7 +19,7 @@ async function loadJson(name) {
 }
 
 function loadExpression() {
-  expressionData ??= Promise.all([loadJson("regions"), loadJson("expression")]);
+  expressionData ??= loadJson("expression");
   return expressionData;
 }
 
@@ -54,6 +58,18 @@ function createBar(value) {
   return cell;
 }
 
+function createRegionButton(name, index) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "link";
+  button.textContent = name;
+  button.addEventListener("click", () => {
+    selectRegion(index);
+    byId("brain-title").scrollIntoView({ behavior: "smooth" });
+  });
+  return button;
+}
+
 function renderTopGenes() {
   const rows = genes
     .slice(0, TOP_GENES)
@@ -71,12 +87,12 @@ function renderSummary(gene) {
   byId("gwas-link").href = GWAS_CATALOG_URL + gene.gene;
 }
 
-function renderRegions(regions, values) {
+function renderRegions(values) {
   const rows = regions
-    .map((region, index) => ({ ...region, value: values[index] }))
+    .map((region, index) => ({ ...region, index, value: values[index] }))
     .sort((a, b) => b.value - a.value)
-    .map(({ region, hemisphere, structure, value }) =>
-      createRow([region, hemisphere, structure, createBar(value)])
+    .map(({ region, index, hemisphere, structure, value }) =>
+      createRow([createRegionButton(region, index), hemisphere, structure, createBar(value)])
     );
   rows.slice(TOP_REGIONS).forEach((row) => (row.hidden = true));
   byId("regions").replaceChildren(...rows);
@@ -86,6 +102,7 @@ function renderRegions(regions, values) {
 function showSection(id) {
   byId("home").hidden = id !== "home";
   byId("gene").hidden = id !== "gene";
+  byId("gene-regions").hidden = id !== "gene";
 }
 
 async function showGene(gene) {
@@ -94,14 +111,17 @@ async function showGene(gene) {
   byId("show-all").hidden = true;
   showSection("gene");
 
-  const [regions, expression] = await loadExpression();
-  if (byId("gene-name").textContent === gene.gene) {
-    renderRegions(regions, expression[gene.gene]);
-  }
+  const expression = await loadExpression();
+  if (location.hash.slice(1).toUpperCase() !== gene.gene.toUpperCase()) return;
+  const values = expression[gene.gene];
+  renderRegions(values);
+  byId("brain-title").textContent = `Where the brain expresses ${gene.gene}`;
+  colorByGene({ name: gene.gene, values });
 }
 
 async function showPage() {
-  const symbol = decodeURIComponent(location.hash.slice(1));
+  const showsBrain = location.hash === BRAIN_HASH;
+  const symbol = showsBrain ? "" : decodeURIComponent(location.hash.slice(1));
   const gene = findGene(symbol);
   byId("gene-input").value = symbol;
   byId("message").textContent = symbol && !gene ? `No data for "${symbol}". Check the gene symbol.` : "";
@@ -110,6 +130,9 @@ async function showPage() {
     await showGene(gene);
   } else {
     showSection("home");
+    byId("brain-title").textContent = "Explore the brain";
+    colorByGene(null);
+    if (showsBrain) byId("explore-brain").scrollIntoView();
   }
 }
 
@@ -135,9 +158,15 @@ function showError(error) {
   byId("message").textContent = "The data could not be loaded. Refresh the page to try again.";
 }
 
+function showBrainError(error) {
+  console.error(error);
+  byId("brain-message").textContent = "The 3D brain could not be loaded in this browser.";
+}
+
 async function start() {
-  genes = await loadJson("genes");
+  [genes, regions] = await Promise.all([loadJson("genes"), loadJson("regions")]);
   renderTopGenes();
+  startBrainPanel(regions).catch(showBrainError);
   await showPage();
 }
 
