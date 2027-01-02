@@ -14,7 +14,7 @@ const VIEWS = {
   top: [0, 1, 0.01],
 };
 
-export async function createBrain(container, { onSelect, onHover }) {
+export async function createBrain(container, { onSelect, onHover, onLabelMove }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.append(renderer.domElement);
@@ -47,8 +47,23 @@ export async function createBrain(container, { onSelect, onHover }) {
   let hidden = new Set();
   let selected = [];
 
+  function topOf(mesh) {
+    const box = new THREE.Box3().setFromObject(mesh);
+    return box.getCenter(new THREE.Vector3()).setY(box.max.y);
+  }
+
+  function labelPosition() {
+    if (selected.length === 0) return null;
+    const [nearest] = selected
+      .map((index) => topOf(meshes[index]))
+      .sort((a, b) => a.distanceTo(camera.position) - b.distanceTo(camera.position));
+    const { x, y } = nearest.project(camera);
+    return { x: ((x + 1) / 2) * container.clientWidth, y: ((1 - y) / 2) * container.clientHeight };
+  }
+
   function render() {
     renderer.render(scene, camera);
+    onLabelMove(labelPosition());
   }
 
   function paint() {

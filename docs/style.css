@@ -250,7 +250,7 @@ td {
   margin: 0;
 }
 
-#brain-tooltip {
+.brain-tag {
   position: absolute;
   padding: 0.25rem 0.5rem;
   color: #ffffff;
@@ -259,6 +259,12 @@ td {
   white-space: nowrap;
   pointer-events: none;
   transform: translate(-50%, -150%);
+}
+
+#brain-label {
+  color: var(--navy);
+  background: var(--gold);
+  font-weight: 700;
 }
 
 #region-info {

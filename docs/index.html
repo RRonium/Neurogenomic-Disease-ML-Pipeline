@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Search a gene to see how closely it resembles known Parkinson's risk genes.">
   <title>Parkinson's Gene Catalog</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script type="importmap">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+        "./brain-panel.js": "./brain-panel.js?v=2",
+        "./brain.js": "./brain.js?v=2"
       }
     }
   </script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -72,7 +74,7 @@
             Find a region
             <select id="region-select">
               <option value="">All regions</option>
-              <option id="highest-option" value="highest" hidden>Where this gene is most active</option>
+              <option id="highest-option" value="highest" hidden></option>
             </select>
           </label>
           <div class="view-buttons" role="group" aria-label="View from">
@@ -85,7 +87,8 @@
         </div>
         <div id="brain">
           <p id="brain-message">Loading the 3D brain…</p>
-          <span id="brain-tooltip" hidden></span>
+          <span id="brain-label" class="brain-tag" hidden></span>
+          <span id="brain-tooltip" class="brain-tag" hidden></span>
         </div>
         <p id="region-info" role="status"></p>
         <ul id="structure-legend" class="legend">
