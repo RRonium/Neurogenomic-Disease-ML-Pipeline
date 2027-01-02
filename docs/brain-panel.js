@@ -2,6 +2,7 @@ const LOW_COLOR = [219, 231, 247];
 const HIGH_COLOR = [11, 42, 91];
 const STRUCTURE_COLORS = { cortex: "#9fbce6", "subcortex/brainstem": "#1d4ed8", cerebellum: "#8a94a3" };
 const DEEP_STRUCTURE = "subcortex/brainstem";
+const HIGHEST = "highest";
 const SIDES = { L: "Left", R: "Right" };
 
 const byId = (id) => document.getElementById(id);
@@ -9,7 +10,7 @@ const byId = (id) => document.getElementById(id);
 let regions = [];
 let brain = null;
 let gene = null;
-let selected = null;
+let selected = [];
 
 function regionName({ region, hemisphere }) {
   return `${SIDES[hemisphere]} ${region}`;
@@ -35,6 +36,19 @@ function describeRegion(index) {
   return `${description}: ${gene.name} expression ${(value / 100).toFixed(2)}, ranked ${rank} of ${regions.length} regions`;
 }
 
+function highestRegion() {
+  const total = ({ region }) =>
+    regions.reduce((sum, other, index) => sum + (other.region === region ? gene.values[index] : 0), 0);
+  const highest = regions.reduce((best, region) => (total(region) > total(best) ? region : best));
+  return regions.flatMap(({ region }, index) => (region === highest.region ? [index] : []));
+}
+
+function describeSelection() {
+  if (selected.length === 0) return "Click a region to see its name.";
+  if (selected.length === 1) return describeRegion(selected[0]);
+  return `${gene.name} is most active in the ${regions[selected[0]].region} region, highlighted on both sides. This shows where the gene is expressed, not where the disease does damage.`;
+}
+
 function renderLegend() {
   byId("structure-legend").hidden = Boolean(gene);
   byId("expression-legend").hidden = !gene;
@@ -44,9 +58,10 @@ function renderLegend() {
 }
 
 function renderSelection() {
-  byId("region-select").value = selected ?? "";
-  byId("region-info").textContent =
-    selected === null ? "Click a region to see its name." : describeRegion(selected);
+  byId("highest-option").hidden = !gene;
+  byId("region-select").value = selected.length > 1 ? HIGHEST : (selected[0] ?? "");
+  byId("region-info").textContent = describeSelection();
+  brain?.select(selected);
 }
 
 function renderColors() {
@@ -87,13 +102,23 @@ function showTooltip(index, event) {
 }
 
 export function selectRegion(index) {
-  selected = index === selected ? null : index;
-  brain?.select(selected);
+  const isDeselected = index === null || (selected.length === 1 && selected[0] === index);
+  selected = isDeselected ? [] : [index];
   renderSelection();
+}
+
+function selectOption({ target }) {
+  if (target.value === HIGHEST) {
+    selected = highestRegion();
+    renderSelection();
+  } else {
+    selectRegion(target.value === "" ? null : Number(target.value));
+  }
 }
 
 export function colorByGene(newGene) {
   gene = newGene;
+  selected = gene ? highestRegion() : [];
   renderColors();
   renderLegend();
   renderSelection();
@@ -112,9 +137,7 @@ export async function startBrainPanel(regionList) {
   byId("brain-message").hidden = true;
 
   byId("deep-only").addEventListener("change", renderHidden);
-  byId("region-select").addEventListener("change", ({ target }) => {
-    selectRegion(target.value === "" ? null : Number(target.value));
-  });
+  byId("region-select").addEventListener("change", selectOption);
   document.querySelectorAll("[data-view]").forEach((button) => {
     button.addEventListener("click", () => brain.setView(button.dataset.view));
   });

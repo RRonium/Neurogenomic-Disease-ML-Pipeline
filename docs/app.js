@@ -173,5 +173,8 @@ async function start() {
 byId("gene-input").addEventListener("input", suggestGenes);
 byId("search").addEventListener("submit", searchGene);
 byId("show-all").addEventListener("click", showAllRegions);
-window.addEventListener("hashchange", () => showPage().catch(showError));
+window.addEventListener("hashchange", () => {
+  showPage().catch(showError);
+  byId("gene").scrollIntoView({ behavior: "smooth" });
+});
 start().catch(showError);
