@@ -45,7 +45,7 @@ export async function createBrain(container, { onSelect, onHover }) {
 
   let colors = meshes.map(() => "#cccccc");
   let hidden = new Set();
-  let selected = null;
+  let selected = [];
 
   function render() {
     renderer.render(scene, camera);
@@ -53,8 +53,8 @@ export async function createBrain(container, { onSelect, onHover }) {
 
   function paint() {
     meshes.forEach((mesh, index) => {
-      const isSelected = index === selected;
-      const isFaded = !isSelected && (selected !== null || hidden.has(index));
+      const isSelected = selected.includes(index);
+      const isFaded = !isSelected && (selected.length > 0 || hidden.has(index));
       mesh.material.color.set(isSelected ? SELECTED_COLOR : colors[index]);
       mesh.material.opacity = isFaded ? FADED_OPACITY : 1;
       mesh.material.transparent = isFaded;
@@ -124,8 +124,8 @@ export async function createBrain(container, { onSelect, onHover }) {
       hidden = new Set(indexes);
       paint();
     },
-    select(index) {
-      selected = index;
+    select(indexes) {
+      selected = indexes;
       paint();
     },
   };
