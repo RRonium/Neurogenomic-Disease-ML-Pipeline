@@ -57,10 +57,17 @@ function renderLegend() {
   byId("legend-high").textContent = (Math.max(...gene.values) / 100).toFixed(2);
 }
 
+function renderHighestOption() {
+  const option = byId("highest-option");
+  option.hidden = !gene;
+  if (gene) option.textContent = `${regions[highestRegion()[0]].region} (both sides, most active)`;
+}
+
 function renderSelection() {
-  byId("highest-option").hidden = !gene;
+  renderHighestOption();
   byId("region-select").value = selected.length > 1 ? HIGHEST : (selected[0] ?? "");
   byId("region-info").textContent = describeSelection();
+  byId("brain-label").textContent = regions[selected[0]]?.region ?? "";
   brain?.select(selected);
 }
 
@@ -101,6 +108,14 @@ function showTooltip(index, event) {
   tooltip.style.top = `${event.clientY - box.top}px`;
 }
 
+function moveLabel(position) {
+  const label = byId("brain-label");
+  label.hidden = position === null;
+  if (position === null) return;
+  label.style.left = `${position.x}px`;
+  label.style.top = `${position.y}px`;
+}
+
 export function selectRegion(index) {
   const isDeselected = index === null || (selected.length === 1 && selected[0] === index);
   selected = isDeselected ? [] : [index];
@@ -131,7 +146,11 @@ export async function startBrainPanel(regionList) {
   renderLegend();
 
   const { createBrain } = await import("./brain.js");
-  brain = await createBrain(byId("brain"), { onSelect: selectRegion, onHover: showTooltip });
+  brain = await createBrain(byId("brain"), {
+    onSelect: selectRegion,
+    onHover: showTooltip,
+    onLabelMove: moveLabel,
+  });
   renderColors();
   brain.select(selected);
   byId("brain-message").hidden = true;

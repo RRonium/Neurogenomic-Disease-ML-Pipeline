@@ -175,6 +175,6 @@ byId("search").addEventListener("submit", searchGene);
 byId("show-all").addEventListener("click", showAllRegions);
 window.addEventListener("hashchange", () => {
   showPage().catch(showError);
-  byId("gene").scrollIntoView({ behavior: "smooth" });
+  if (!byId("gene").hidden) byId("brain-title").scrollIntoView({ behavior: "smooth" });
 });
 start().catch(showError);
